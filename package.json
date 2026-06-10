@@ -1,0 +1,29 @@
+{
+  "name": "circleci-view",
+  "version": "0.1.0",
+  "description": "Generate visual dependency graphs from CircleCI configuration files.",
+  "type": "module",
+  "bin": {
+    "circleci-view": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@viz-js/viz": "^3.17.0",
+    "commander": "^12.1.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
