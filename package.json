@@ -2,15 +2,46 @@
   "name": "circleci-view",
   "version": "0.1.0",
   "description": "Generate visual dependency graphs from CircleCI configuration files.",
+  "license": "MIT",
   "type": "module",
-  "bin": {
-    "circleci-view": "dist/cli.js"
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
+  "bin": {
+    "circleci-view": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaguerra/circleci-view.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jaguerra/circleci-view/issues"
+  },
+  "homepage": "https://github.com/jaguerra/circleci-view#readme",
+  "keywords": [
+    "circleci",
+    "graph",
+    "workflow",
+    "visualization",
+    "cli"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preflight": "npm run typecheck && npm test && npm pack --dry-run",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@viz-js/viz": "^3.17.0",

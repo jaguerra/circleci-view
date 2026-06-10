@@ -2,26 +2,40 @@
 
 Generate visual dependency graphs from CircleCI configuration files.
 
-## Usage
+## Installation
 
 ```bash
-npm install
-npm run build
-node dist/cli.js sample-config.yml
-open circleci-graph.html
+# Run without installing globally
+npx circleci-view .circleci/config.yml
+
+# Or install globally
+npm install --global circleci-view
+circleci-view .circleci/config.yml
 ```
+
+You can also install directly from GitHub. The package builds itself on install via `prepare`:
+
+```bash
+npx github:jaguerra/circleci-view .circleci/config.yml
+npm install --global github:jaguerra/circleci-view
+```
+
+## Usage
 
 The default output is an HTML file with one SVG graph per workflow.
 
 ```bash
+circleci-view sample-config.yml
+open circleci-graph.html
+
 # Render a specific workflow
-node dist/cli.js sample-config.yml --workflow "main workflow" --out main.html
+circleci-view sample-config.yml --workflow "main workflow" --out main.html
 
 # Export other formats
-node dist/cli.js sample-config.yml --format svg --workflow "PR workflow" --out pr.svg
-node dist/cli.js sample-config.yml --format dot --out graph.dot
-node dist/cli.js sample-config.yml --format mermaid --out graph.mmd
-node dist/cli.js sample-config.yml --format json --out graph.json
+circleci-view sample-config.yml --format svg --workflow "PR workflow" --out pr.svg
+circleci-view sample-config.yml --format dot --out graph.dot
+circleci-view sample-config.yml --format mermaid --out graph.mmd
+circleci-view sample-config.yml --format json --out graph.json
 ```
 
 ## What it understands
