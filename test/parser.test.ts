@@ -11,17 +11,21 @@ describe("parseCircleCiConfig", () => {
     const source = await readFile(sampleConfigPath, "utf8");
     const config = parseCircleCiConfig(source);
 
-    expect(config.workflows.map((workflow) => workflow.name)).toEqual([
-      "PR workflow",
-      "main workflow",
-      "main hotfix workflow",
-    ]);
+    expect(config.workflows.map((workflow) => workflow.name)).toEqual(["build_and_test"]);
 
-    const prWorkflow = config.workflows.find((workflow) => workflow.name === "PR workflow");
-    expect(prWorkflow).toBeDefined();
-    expect(prWorkflow?.jobs.some((job) => job.displayName === "CDK diff" && job.jobKey === "cdk-diff")).toBe(true);
-    expect(prWorkflow?.edges).toContainEqual({ from: "CDK synth", to: "Snyk IaC" });
-    expect(prWorkflow?.edges).toContainEqual({ from: "Create infra :: dev", to: "Code Deploy :: dev" });
+    const buildAndTestWorkflow = config.workflows.find((workflow) => workflow.name === "build_and_test");
+    expect(buildAndTestWorkflow).toBeDefined();
+    expect(buildAndTestWorkflow?.jobs.map((job) => [job.displayName, job.jobKey, job.type])).toEqual([
+      ["build", "build", "job"],
+      ["test", "test", "job"],
+      ["hold", "hold", "approval"],
+      ["deploy", "deploy", "job"],
+    ]);
+    expect(buildAndTestWorkflow?.edges).toEqual([
+      { from: "build", to: "test" },
+      { from: "build", to: "hold" },
+      { from: "hold", to: "deploy" },
+    ]);
   });
 
   it("handles approval jobs and status-qualified requires", () => {
